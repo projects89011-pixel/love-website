@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Moments 📖</title>
+<script>if(sessionStorage.getItem('tr'))document.documentElement.classList.add('covering')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="wall">
+<nav class="nav wrap">
+  <a href="index.html" data-transition="circle">🏠 Home</a>
+  <a href="feelings.html" data-transition="heart">💌 Feelings</a>
+  <a href="wall.html" class="on" data-transition="curtain">📖 Moments</a>
+</nav>
+
+<main class="wrap page">
+  <h2 class="title rise">Our Moments</h2>
+  <p class="sub rise" style="--d:.2s;text-align:center;margin:0 auto">Every feeling you shared, kept safe like pages in a diary.</p>
+
+  <div id="timeline" class="timeline"></div>
+
+  <div id="empty" class="empty glass" hidden>
+    <div class="big">🕊️</div>
+    <h3 style="font-family:'Dancing Script',cursive;font-size:2rem;margin:10px 0">Nothing here yet</h3>
+    <p style="opacity:.85;margin-bottom:18px">Your first shared feeling will appear here.</p>
+    <a class="btn" href="feelings.html" data-transition="heart">Share a feeling 💌</a>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

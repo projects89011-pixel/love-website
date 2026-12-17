@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Our Little Universe 💞</title>
+<script>if(sessionStorage.getItem('tr'))document.documentElement.classList.add('covering')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="home">
+<main class="wrap center">
+  <div class="hero rise" style="--d:.1s"><div class="ring"><i>💖</i><i>✨</i></div><div class="ring r2"><i>🌸</i><i>💞</i></div><div class="heart"></div></div>
+  <h1 class="title rise" style="--d:.3s">Our Little Universe</h1>
+  <p id="typed" class="typed rise" style="--d:.5s"></p>
+
+  <div class="glass profile rise" style="--d:.7s">
+    <input id="you" placeholder="Your name" maxlength="30">
+    <span>💞</span>
+    <input id="them" placeholder="Your love's name" maxlength="30">
+    <label>Together since <input type="date" id="since"></label>
+  </div>
+  <p id="counter" class="counter"></p>
+
+  <div class="actions rise" style="--d:.9s">
+    <a id="enter" class="btn" href="feelings.html" data-transition="heart">Share my heart 💌</a>
+    <a class="btn ghost" href="wall.html" data-transition="curtain">Our moments 📖</a>
+  </div>
+
+  <!-- Drop your own GIFs in assets/gifs/ (hug.gif, kiss.gif, heart.gif). Until then, animated emojis show. -->
+  <div class="gif-row rise" style="--d:1.1s">
+    <div class="gif-slot" data-src="assets/gifs/hug.gif" data-fb="🧸"></div>
+    <div class="gif-slot" data-src="assets/gifs/kiss.gif" data-fb="😘"></div>
+    <div class="gif-slot" data-src="assets/gifs/heart.gif" data-fb="💗"></div>
+  </div>
+</main>
+<script src="script.js"></script>
+</body>
+</html>

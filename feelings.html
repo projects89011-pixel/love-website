@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How I Feel 💌</title>
+<script>if(sessionStorage.getItem('tr'))document.documentElement.classList.add('covering')</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body data-page="feelings">
+<nav class="nav wrap">
+  <a href="index.html" data-transition="circle">🏠 Home</a>
+  <a href="feelings.html" class="on" data-transition="heart">💌 Feelings</a>
+  <a href="wall.html" data-transition="curtain">📖 Moments</a>
+</nav>
+
+<main class="wrap page">
+  <h2 class="title rise">How is your heart today?</h2>
+  <p class="sub rise" style="--d:.2s;text-align:center;margin:0 auto">Pick a feeling, write what you want to say, and send it to your love as a little letter.</p>
+
+  <div id="grid" class="emo-grid"></div>
+
+  <section id="composer" class="glass composer rise" style="--d:.4s">
+    <div id="picked" class="picked">👆 Choose a feeling above</div>
+    <div class="level">
+      <span style="font-size:.9rem;color:#fff;cursor:default">How much?</span>
+      <div id="level" style="display:flex;gap:4px"><span>♥</span><span>♥</span><span>♥</span><span>♥</span><span>♥</span></div>
+    </div>
+    <textarea id="msg" maxlength="1000" placeholder="Write from your heart…"></textarea>
+    <div class="actions" style="justify-content:flex-start">
+      <button id="words" class="btn ghost" type="button">✨ Need words?</button>
+      <button id="send" class="btn" type="button">Send with love 💌</button>
+    </div>
+  </section>
+</main>
+
+<div id="modal" class="modal">
+  <div class="box glass">
+    <div style="font-size:3rem">💌</div>
+    <h3 style="font-family:'Dancing Script',cursive;font-size:2rem">Your letter is ready</h3>
+    <p style="opacity:.85;font-size:.95rem">Send this magic link to your love. When they open it, an envelope appears just for them.</p>
+    <input id="link" readonly>
+    <div class="actions">
+      <button id="copy" class="btn" type="button">Copy link</button>
+      <a id="wa" class="btn ghost" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="preview" class="btn ghost" data-transition="circle" href="reveal.html">Preview 👀</a>
+    </div>
+    <small>Tip: the link works on their phone once this website is hosted online (GitHub Pages, Netlify…). It also saved to “Moments”.</small>
+    <button id="close" class="mini" type="button" style="justify-self:center">Close</button>
+  </div>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
