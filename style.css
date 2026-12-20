@@ -189,3 +189,30 @@ body.leaving .glass,body.leaving .nav a,body.leaving .music{-webkit-backdrop-fil
 .ripple{position:absolute;width:120px;height:120px;border-radius:50%;background:rgba(255,255,255,.55);transform:scale(0);animation:rip .6s ease-out forwards;pointer-events:none}
 @keyframes rip{to{transform:scale(2.4);opacity:0}}
 [data-tilt]{will-change:transform}
+/* Guided journey, brand and recipient heart reveal */
+.center{min-height:calc(100vh - 75px)}
+.journey-note{display:block;flex-basis:100%;opacity:.85;font-size:.85rem}
+.journey-next{margin:32px auto 0}
+.brand-footer{position:relative;z-index:3;display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;padding:24px 76px 30px 20px;background:#1b0b3466;border-top:1px solid #ffffff26;text-align:center}
+.brand-footer img{width:132px;height:auto;border-radius:8px}
+.brand-footer div{display:grid;gap:4px;font-size:.83rem}
+.brand-footer strong{font-size:1rem}.brand-footer a{color:#ffe0ec;overflow-wrap:anywhere}
+.env{border:0;color:white;font:inherit}.env.gone{animation:none;opacity:0;transform:scale(1.1)}
+.opening-heart{width:min(240px,55vw);pointer-events:none;z-index:5;display:none;filter:drop-shadow(0 0 24px #ff5799)}
+.opening-heart svg{width:100%;overflow:visible;fill:#ff4388}
+.opening-heart.play{display:block;animation:heartExpand 1.25s ease both}
+.opening-heart.play .heart-left{animation:heartLeft 1.25s ease both}.opening-heart.play .heart-right{animation:heartRight 1.25s ease both}
+@keyframes heartExpand{0%{transform:scale(.2);opacity:0}25%{opacity:1;transform:scale(1)}60%{transform:scale(1.4);opacity:1}100%{transform:scale(1.7);opacity:0}}
+@keyframes heartLeft{0%,45%{transform:translateX(0)}100%{transform:translateX(-65px) rotate(-12deg)}}
+@keyframes heartRight{0%,45%{transform:translateX(0)}100%{transform:translateX(65px) rotate(12deg)}}
+@media(prefers-reduced-motion:reduce){.opening-heart.play,.opening-heart.play path{animation:none}}
+
+.env[hidden]{display:none}
+
+/* Rasanai Rathi editorial brand refresh */
+:root{--gold:#e4c58e;--accent:#e84d83;--soft:#ffd0df}
+body::before{background:linear-gradient(135deg,#190d25,#39152e 30%,#752b50 55%,#24122e 85%)}
+.site-brand{position:relative;z-index:5;display:flex;align-items:center;justify-content:center;gap:18px;padding:16px 76px 8px 20px}.site-brand a,.logo-tile{display:block;background:#fff8ec;border:1px solid #e4c58e;border-radius:14px;padding:7px 12px;box-shadow:0 8px 24px #0003}.site-brand img{display:block;width:115px;height:auto}.site-brand span{font-size:.65rem;letter-spacing:.19em;color:var(--gold);font-weight:600}.nav{gap:12px;padding:12px 20px 22px}.nav a{border:1px solid #ffffff24;background:#ffffff0c}.nav a.on{background:#a52c5d;border-color:#f7b8c9}.center{min-height:unset;padding:24px 20px 64px;gap:22px}.title{filter:drop-shadow(0 4px 18px #0003)}.glass{background:linear-gradient(145deg,#ffffff19,#ffffff08);border-color:#eac6a84d;box-shadow:0 16px 48px #10051f55}.btn{background:linear-gradient(120deg,#a92c60,#e34e82);border:1px solid #ffc6d65c;box-shadow:0 8px 22px #16071e44}.profile{padding:24px;max-width:720px}.hero{filter:drop-shadow(0 0 30px #ed64934d)}.brand-footer{display:block;padding:0 24px;background:#160d20;border-top:1px solid #e4c58e55;text-align:left}.brand-footer .footer-inner{display:grid;grid-template-columns:1fr 1fr;gap:40px;max-width:850px;margin:auto;padding:36px 0}.brand-footer .footer-brand{align-content:center;justify-items:start;gap:12px}.brand-footer .logo-tile img{display:block;width:180px;border-radius:0}.brand-footer .footer-contact,.brand-footer .footer-partner{gap:10px;justify-items:start}.brand-footer strong{color:var(--gold);font-size:.94rem;display:flex;align-items:center;gap:9px}.brand-footer a:not(.logo-tile){display:flex;align-items:center;gap:9px;text-decoration:none;color:#f8e8ef}.brand-footer a:hover{color:var(--gold)}.brand-footer svg{width:18px;height:18px;flex:none;color:var(--gold)}.brand-footer .footer-partner{border-top:1px solid #ffffff24;padding-top:14px;margin-top:6px}.brand-footer .footer-bottom{display:block;text-align:center;border-top:1px solid #ffffff1a;padding:16px;font-size:.72rem;letter-spacing:.06em;color:#d8bdcd}.footer-bottom span{color:#f18ab0;margin:0 8px}a:focus-visible,button:focus-visible{outline:2px solid var(--gold);outline-offset:4px}@media(max-width:600px){.site-brand{justify-content:flex-start;gap:10px;padding-left:14px}.site-brand span{font-size:.55rem;letter-spacing:.08em}.site-brand img{width:90px}.brand-footer .footer-inner{grid-template-columns:1fr;gap:24px;padding:26px 0}.brand-footer .footer-brand{justify-items:start}.center{padding-top:12px}.nav a{padding:8px 12px}}@media(prefers-reduced-motion:reduce){.rise,.title,.btn,.hero .ring,.heart,body::before,body::after{animation:none!important}}
+
+/* Left-aligned brand on every page */
+.site-brand{justify-content:flex-start;padding-left:clamp(14px,3vw,48px)}

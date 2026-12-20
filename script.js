@@ -177,28 +177,32 @@ const Music = (() => {
 
 function mountMusicButton() {
   const b = document.createElement('button');
-  b.className = 'music'; b.title = 'Play / pause our song'; b.textContent = '🎵';
+  b.className = 'music'; b.type = 'button';
   document.body.appendChild(b);
-  const set = () => b.classList.toggle('on', Music.on);
-  b.onclick = async () => {
-    if (Music.on) { Music.stop(); store.set('lu_music', false); }
-    else { const ok = await Music.start(); store.set('lu_music', ok); if (!ok) toast('Tap again to start the music 🎶'); }
-    set();
+  let wanted = store.get('lu_music', true), busy = false;
+  const paint = () => {
+    b.classList.toggle('on', Music.on);
+    b.textContent = Music.on ? '🔊' : '🔇';
+    b.title = Music.on ? 'Turn music off' : 'Turn music on';
+    b.setAttribute('aria-label', b.title);
+    b.setAttribute('aria-pressed', String(Music.on));
   };
-  if (store.get('lu_music', false)) {
-    Music.start().then(ok => {
-      set();
-      if (!ok) {
-        setTimeout(() => toast('Tap anywhere to start our song 🎶'), 1800);
-        const once = async e => {
-          if (e.target.closest('.music')) return;
-          removeEventListener('pointerdown', once);
-          await Music.start(); set();
-        };
-        addEventListener('pointerdown', once);
-      }
-    });
-  }
+  const start = async () => {
+    if (!wanted || busy || Music.on) return;
+    busy = true;
+    await Music.start(); busy = false;
+    if (!wanted) Music.stop();
+    paint();
+  };
+  b.onclick = () => {
+    if (Music.on || (busy && wanted)) { wanted = false; Music.stop(); }
+    else { wanted = true; start(); }
+    store.set('lu_music', wanted); paint();
+  };
+  const unlock = e => { if (!e.target.closest?.('.music')) start(); };
+  document.addEventListener('click', unlock, true);
+  document.addEventListener('keydown', unlock, true);
+  paint(); start();
 }
 
 let leaving = false;
@@ -472,14 +476,14 @@ if (page === 'reveal') {
     env.classList.add('open'); $('#hint').remove();
     const r = env.getBoundingClientRect();
     burst(r.left + r.width / 2, r.top + 60, m.e, 16);
-    store.set('lu_music', store.get('lu_music', null) ?? true);
-    if (!Music.on && store.get('lu_music', false)) Music.start().then(() => $('.music').classList.toggle('on', Music.on));
-    await sleep(1100);
+    $('.opening-heart').classList.add('play');
     env.classList.add('gone');
-    await sleep(450);
+    await sleep(matchMedia('(prefers-reduced-motion: reduce)').matches ? 50 : 1250);
+    $('.opening-heart').classList.remove('play');
+    env.hidden = true;
     $('#paper').classList.add('show');
     rain(m.e, 36);
-    await typeInto($('#pMsg'), d.msg, 42);
+    $('#pMsg').textContent = d.msg;
     $('#pFoot').classList.add('show');
     $('#reply').classList.add('show');
     for (let i = 0; i < 6; i++) setTimeout(() => burst(innerWidth * (.15 + Math.random() * .7), innerHeight * (.15 + Math.random() * .6), pick(['💖', '✨', '💕', '🌸', m.e]), 14), i * 280);
